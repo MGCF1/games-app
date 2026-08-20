@@ -45,6 +45,7 @@
 		BE9110F69D1DE4C9E24E8454 /* WavelengthGroupActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6DB2EEE961D52F4FC403AD5 /* WavelengthGroupActivity.swift */; };
 		C097019F1104882F2A82AA47 /* ModeSelectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D49508723F056F4AD39DE56 /* ModeSelectionView.swift */; };
 		D1177A4AC4E72EF34306E7B3 /* Team.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90C1214FFC284A3E7BCACE39 /* Team.swift */; };
+		D1404F085AFB2C96E6196E4E /* PegHopFormula.swift in Sources */ = {isa = PBXBuildFile; fileRef = 281B47D4D42656E6859DF032 /* PegHopFormula.swift */; };
 		D1C122EC63B539036C07DB18 /* PokerGameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E99742C89714F91B88B8106A /* PokerGameView.swift */; };
 		D3E7217669243B30B123CF7A /* CardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB4AB38B951D0108809276E6 /* CardView.swift */; };
 		D7A9532A6B1D73DECB5B2723 /* PokerViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19C62F638039ECAAC2803CF7 /* PokerViewModel.swift */; };
@@ -63,6 +64,7 @@
 		19C62F638039ECAAC2803CF7 /* PokerViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PokerViewModel.swift; sourceTree = "<group>"; };
 		1DE78196A88978F1D1F581B1 /* PegHopViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PegHopViewModel.swift; sourceTree = "<group>"; };
 		26350525CA4A0827B33F3DCC /* AcesUpViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AcesUpViewModel.swift; sourceTree = "<group>"; };
+		281B47D4D42656E6859DF032 /* PegHopFormula.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PegHopFormula.swift; sourceTree = "<group>"; };
 		2D49508723F056F4AD39DE56 /* ModeSelectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModeSelectionView.swift; sourceTree = "<group>"; };
 		2FB9CCCD7490C2024B6A5330 /* RevealView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RevealView.swift; sourceTree = "<group>"; };
 		31819394FCB28A8DCBFB4CFF /* ScoreboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScoreboardView.swift; sourceTree = "<group>"; };
@@ -192,6 +194,7 @@
 			isa = PBXGroup;
 			children = (
 				B6022400B3959ADE0D7E80EA /* GameModels.swift */,
+				281B47D4D42656E6859DF032 /* PegHopFormula.swift */,
 				37651865A90B8EE4BDBA7C95 /* PegHopModels.swift */,
 				7DE194A6912CC39310230313 /* ScoringZone.swift */,
 				5B5E53C1325EB7D83A0E89F8 /* SpectrumCard.swift */,
@@ -330,6 +333,7 @@
 				80A46EA2C85F95EE8AEDB34A /* GuessingView.swift in Sources */,
 				C097019F1104882F2A82AA47 /* ModeSelectionView.swift in Sources */,
 				387AE0A49A95F43ED5FCB95B /* PassDeviceView.swift in Sources */,
+				D1404F085AFB2C96E6196E4E /* PegHopFormula.swift in Sources */,
 				8BCA58025762D98332555A63 /* PegHopModels.swift in Sources */,
 				A9D7A4BAC08856BD3E2624BC /* PegHopTheme.swift in Sources */,
 				593A6CEECE546C1B3457822D /* PegHopView.swift in Sources */,

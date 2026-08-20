@@ -1,1 +1,1 @@
-{"current_task": "Rebuild simplified Peg Hop game entry", "completed": 6, "total": 6, "status": "done", "task_status": "working", "message": "Peg Hop rebuilt from scratch (basics only), wired into GameRoute/ContentView/ModeSelectionView, xcodebuild succeeded, committed locally"}
+{"current_task": "Peg Hop UI overhaul: fullscreen grid, toolbar, cell marking, formula coloring", "completed": 5, "total": 6, "status": "in_progress", "task_status": "working", "message": "xcodebuild verified clean (BUILD SUCCEEDED, no warnings in new files). Next: git commit"}
