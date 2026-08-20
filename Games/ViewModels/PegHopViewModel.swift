@@ -9,12 +9,13 @@ import SwiftUI
 /// both pegs stay on the board, only the hopper relocates. There's no win/lose state, no
 /// history, and no undo — Reset just puts the three starting pegs back.
 ///
-/// Tapping an existing peg selects it for hopping; tapping a highlighted cell hops it there.
-/// Tapping any other empty cell opens a color-picker sheet to "record" that point — see
-/// `markingTarget`/`markCell(_:color:)`. Separately, `formulaText` can color every cell that
-/// matches a small boolean formula over its `x`/`y` coordinates (see `PegHopFormula`);
-/// neither the manual marks nor the formula are affected by Reset, since they're an
-/// annotation layer independent of the peg puzzle itself.
+/// Tapping an existing peg selects it for hopping; tapping a highlighted destination while a
+/// peg is selected hops it there; tapping any other cell while a peg is selected just
+/// deselects it. Tapping a plain empty cell with *nothing* selected opens a color-picker
+/// sheet to "record" that point — see `markingTarget`/`markCell(_:color:)`. Separately,
+/// `isOddCoordinateRuleEnabled` colors every cell whose x and y are both odd; neither the
+/// manual marks nor that rule are affected by Reset, since they're an annotation layer
+/// independent of the peg puzzle itself.
 @MainActor
 final class PegHopViewModel: ObservableObject {
     /// The board spans -gridRadius...gridRadius on both axes.
@@ -28,12 +29,9 @@ final class PegHopViewModel: ObservableObject {
     @Published private(set) var markingTarget: GridPosition?
     @Published private(set) var markedCells: [GridPosition: Color] = [:]
 
-    /// Raw formula text, editable directly from the toolbar's formula popover.
-    @Published var formulaText: String = ""
-    @Published private(set) var isFormulaEnabled = false
-    @Published private(set) var formulaErrorMessage: String?
-
-    private var compiledFormula: PegHopFormula?
+    /// The one hardcoded coloring rule: highlight every cell whose x and y are both odd.
+    /// Deliberately not a general formula system — just a single toggle.
+    @Published private(set) var isOddCoordinateRuleEnabled = false
 
     private static let startingPegs: Set<GridPosition> = [
         GridPosition(x: 0, y: 0),
@@ -51,26 +49,28 @@ final class PegHopViewModel: ObservableObject {
         return Set(legalMoves(from: selectedPeg))
     }
 
-    /// Whether a formula has ever been successfully compiled — used to keep the "enabled"
-    /// toggle disabled until there's something valid for it to enable.
-    var hasCompiledFormula: Bool {
-        compiledFormula != nil
-    }
-
     func markColor(at position: GridPosition) -> Color? {
         markedCells[position]
     }
 
-    func formulaMatches(_ position: GridPosition) -> Bool {
-        guard isFormulaEnabled, let compiledFormula else { return false }
-        return compiledFormula.matches(x: position.x, y: position.y)
+    /// True when the odd-coordinate rule is on and `position` matches it (both x and y odd).
+    /// `% 2 != 0` correctly identifies odd values for negative coordinates too — Swift's `%`
+    /// gives a nonzero remainder either way, only its sign differs.
+    func matchesOddCoordinateRule(_ position: GridPosition) -> Bool {
+        guard isOddCoordinateRuleEnabled else { return false }
+        return position.x % 2 != 0 && position.y % 2 != 0
+    }
+
+    func toggleOddCoordinateRule() {
+        isOddCoordinateRuleEnabled.toggle()
     }
 
     /// Handles a tap on any cell:
     /// - An existing peg: selects it (or deselects it if it was already selected).
     /// - A highlighted destination while a peg is selected: hops the selected peg there.
-    /// - Any other empty cell: clears any selection and opens the "record a point" sheet for
-    ///   that cell via `markingTarget`.
+    /// - Any other cell while a peg is selected: just deselects it — no marking sheet.
+    /// - A plain empty cell with nothing selected: opens the "record a point" sheet for that
+    ///   cell via `markingTarget`.
     func tap(_ position: GridPosition) {
         guard inBounds(position) else { return }
 
@@ -79,12 +79,15 @@ final class PegHopViewModel: ObservableObject {
             return
         }
 
-        if let selectedPeg, legalMoves(from: selectedPeg).contains(position) {
-            move(from: selectedPeg, to: position)
+        if let selectedPeg {
+            if legalMoves(from: selectedPeg).contains(position) {
+                move(from: selectedPeg, to: position)
+            } else {
+                deselect()
+            }
             return
         }
 
-        deselect()
         markingTarget = position
     }
 
@@ -109,34 +112,6 @@ final class PegHopViewModel: ObservableObject {
 
     func dismissMarking() {
         markingTarget = nil
-    }
-
-    // MARK: - Formula coloring
-
-    /// Parses `formulaText` and, if it's valid, compiles and enables it. An empty string
-    /// clears any existing formula; invalid text leaves the previous compiled formula alone
-    /// (so a typo while editing doesn't blow away a formula that was already working) and
-    /// surfaces `formulaErrorMessage` instead.
-    func applyFormula() {
-        let trimmed = formulaText.trimmingCharacters(in: .whitespaces)
-        guard !trimmed.isEmpty else {
-            compiledFormula = nil
-            formulaErrorMessage = nil
-            isFormulaEnabled = false
-            return
-        }
-        guard let formula = PegHopFormula.parse(trimmed) else {
-            formulaErrorMessage = "Couldn't understand that formula."
-            return
-        }
-        compiledFormula = formula
-        formulaErrorMessage = nil
-        isFormulaEnabled = true
-    }
-
-    func toggleFormulaEnabled() {
-        guard compiledFormula != nil else { return }
-        isFormulaEnabled.toggle()
     }
 
     // MARK: - Move rule

@@ -4,8 +4,8 @@ import SwiftUI
 /// Wavelength) in favor of a stark monochrome board that flips with the system appearance —
 /// black board / white pegs in dark mode, white board / black pegs in light mode — so a peg
 /// always reads at maximum contrast against the board. `Theme.accent` marks the cells a
-/// selected peg could legally hop to; `formulaHighlight` marks cells matching the active
-/// coloring formula; manually "recorded" points use whatever color was picked for them.
+/// selected peg could legally hop to; `ruleHighlight` marks cells matching the odd-coordinate
+/// rule; manually "recorded" points use whatever color was picked for them.
 enum PegHopTheme {
     static func background(_ scheme: ColorScheme) -> Color {
         scheme == .dark ? .black : .white
@@ -24,5 +24,5 @@ enum PegHopTheme {
     }
 
     static let destinationHighlight = Theme.accent
-    static let formulaHighlight = Color.red
+    static let ruleHighlight = Color.red
 }

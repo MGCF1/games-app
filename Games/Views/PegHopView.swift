@@ -1,16 +1,18 @@
 import SwiftUI
 
-/// Open-ended "jumping pegs" sandbox: tap a peg to select it, then tap a highlighted cell to
-/// hop it over any other peg on the board — any distance, any direction — landing on the
-/// cell reflected through the jumped peg. Tap any other empty cell to "record" it — a sheet
-/// lets you pick a color for that point. The grid fills the whole screen; pan by dragging it
-/// directly, and reach zoom, reset, and the coloring formula from the small toolbar buttons.
+/// Open-ended "jumping pegs" sandbox: tap a peg to select it (its coordinate shows in the
+/// toolbar), then tap a highlighted cell to hop it over any other peg on the board — any
+/// distance, any direction — landing on the cell reflected through the jumped peg. Tapping
+/// any other cell while a peg is selected just deselects it. Tap a plain empty cell with
+/// nothing selected to "record" it — a sheet lets you pick a color for that point. The grid
+/// fills the whole screen; pan by dragging it directly, and reach zoom, reset, and the
+/// odd-coordinate coloring rule from the small toolbar buttons. Positive x is right, positive
+/// y is up — negative coordinates are left/down.
 struct PegHopView: View {
     @StateObject private var viewModel = PegHopViewModel()
     @Environment(\.colorScheme) private var colorScheme
 
     @State private var zoomLevel: CGFloat = 1
-    @State private var showsFormulaEditor = false
 
     private let baseCellSize: CGFloat = 64
     private let minZoom: CGFloat = 0.5
@@ -71,14 +73,19 @@ struct PegHopView: View {
 
     @ToolbarContentBuilder
     private func toolbarContent(proxy: ScrollViewProxy) -> some ToolbarContent {
+        ToolbarItem(placement: .navigationBarLeading) {
+            if let selectedPeg = viewModel.selectedPeg {
+                Text("(\(selectedPeg.x), \(selectedPeg.y))")
+                    .font(.caption.monospacedDigit())
+                    .foregroundStyle(PegHopTheme.foreground(colorScheme))
+            }
+        }
+
         ToolbarItemGroup(placement: .navigationBarTrailing) {
             Button {
-                showsFormulaEditor = true
+                viewModel.toggleOddCoordinateRule()
             } label: {
-                Image(systemName: "function")
-            }
-            .popover(isPresented: $showsFormulaEditor) {
-                FormulaEditorContent(viewModel: viewModel)
+                Image(systemName: viewModel.isOddCoordinateRuleEnabled ? "circle.grid.2x2.fill" : "circle.grid.2x2")
             }
 
             Button {
@@ -171,7 +178,7 @@ struct PegHopView: View {
     }
 
     /// Draws the empty-cell dot markers plus a fill behind any cell currently matching the
-    /// coloring formula — done together in one `Canvas` pass over all ~(2·gridRadius+1)²
+    /// odd-coordinate rule — done together in one `Canvas` pass over all ~(2·gridRadius+1)²
     /// cells since that's much cheaper than a `ForEach` of that many real views.
     private var gridDots: some View {
         Canvas { context, _ in
@@ -180,12 +187,12 @@ struct PegHopView: View {
                     let position = GridPosition(x: x, y: y)
                     let point = center(for: position)
 
-                    if viewModel.formulaMatches(position) {
+                    if viewModel.matchesOddCoordinateRule(position) {
                         let fillRect = CGRect(
                             x: point.x - cellSize * 0.3, y: point.y - cellSize * 0.3,
                             width: cellSize * 0.6, height: cellSize * 0.6
                         )
-                        context.fill(Circle().path(in: fillRect), with: .color(PegHopTheme.formulaHighlight))
+                        context.fill(Circle().path(in: fillRect), with: .color(PegHopTheme.ruleHighlight))
                     }
 
                     let rect = CGRect(x: point.x - 5, y: point.y - 5, width: 10, height: 10)
@@ -196,10 +203,14 @@ struct PegHopView: View {
         .frame(width: boardSize, height: boardSize)
     }
 
+    /// Maps a grid coordinate to its on-screen center within the board. Y is flipped from raw
+    /// screen space so the grid reads with the usual math convention — increasing y goes up
+    /// the screen, decreasing (negative) y goes down — rather than the default top-left-origin
+    /// convention where y grows downward.
     private func center(x: CGFloat, y: CGFloat) -> CGPoint {
         CGPoint(
             x: (x + CGFloat(viewModel.gridRadius)) * cellSize + cellSize / 2,
-            y: (y + CGFloat(viewModel.gridRadius)) * cellSize + cellSize / 2
+            y: (CGFloat(viewModel.gridRadius) - y) * cellSize + cellSize / 2
         )
     }
 
@@ -208,10 +219,10 @@ struct PegHopView: View {
     }
 
     /// Inverse of `center(for:)` — recovers the grid cell under a tap location within the
-    /// board's own coordinate space.
+    /// board's own coordinate space, including the same y-flip.
     private func gridPosition(at point: CGPoint) -> GridPosition {
         let x = Int(floor(point.x / cellSize)) - viewModel.gridRadius
-        let y = Int(floor(point.y / cellSize)) - viewModel.gridRadius
+        let y = viewModel.gridRadius - Int(floor(point.y / cellSize))
         return GridPosition(x: x, y: y)
     }
 }
@@ -280,50 +291,5 @@ private struct PegMarkSheet: View {
             .navigationBarTitleDisplayMode(.inline)
         }
         .presentationDetents([.medium])
-    }
-}
-
-/// Toolbar-anchored popover for typing a coloring formula over `x`/`y` (see `PegHopFormula`)
-/// and toggling it on or off.
-private struct FormulaEditorContent: View {
-    @ObservedObject var viewModel: PegHopViewModel
-
-    private var enabledBinding: Binding<Bool> {
-        Binding(
-            get: { viewModel.isFormulaEnabled },
-            set: { _ in viewModel.toggleFormulaEnabled() }
-        )
-    }
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text("Color cells matching a formula")
-                .font(.caption.bold())
-
-            TextField("e.g. x % 2 == 0 and y % 2 == 0", text: $viewModel.formulaText)
-                .textFieldStyle(.roundedBorder)
-                .autocorrectionDisabled()
-                .onSubmit { viewModel.applyFormula() }
-
-            if let error = viewModel.formulaErrorMessage {
-                Text(error)
-                    .font(.caption2)
-                    .foregroundStyle(.red)
-            }
-
-            Toggle("Enabled", isOn: enabledBinding)
-                .disabled(!viewModel.hasCompiledFormula)
-
-            Button {
-                viewModel.applyFormula()
-            } label: {
-                Text("Apply")
-                    .frame(maxWidth: .infinity)
-            }
-            .buttonStyle(.borderedProminent)
-        }
-        .padding()
-        .frame(width: 280)
-        .presentationCompactAdaptation(.popover)
     }
 }
