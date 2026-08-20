@@ -17,7 +17,7 @@ targets:
     info:
       path: Games/Info.plist
       properties:
-        CFBundleDisplayName: Wavelength
+        CFBundleDisplayName: Games
         UILaunchScreen: {}
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait

@@ -32,7 +32,7 @@ struct TeamSetupView: View {
                         coordinator.attach(to: viewModel)
                     }
                     viewModel.startGame(teamNames: [teamOneName, teamTwoName])
-                    path.append(GameRoute.game)
+                    path.append(GameRoute.wavelengthGame)
                 } label: {
                     Text("Start Game")
                 }

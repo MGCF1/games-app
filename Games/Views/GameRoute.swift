@@ -1,7 +1,11 @@
 import Foundation
 
 enum GameRoute: Hashable {
-    case teamSetup(PlayMode)
+    case wavelengthSetup(PlayMode)
     case sharePlayLobby
-    case game
+    case wavelengthGame
+    case pokerSetup
+    case pokerGame
+    case acesUp
+    case pegHop
 }

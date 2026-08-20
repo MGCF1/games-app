@@ -8,12 +8,12 @@ struct ModeSelectionView: View {
             BackgroundView()
             VStack(spacing: 32) {
                 VStack(spacing: 8) {
-                    Text("WAVELENGTH")
+                    Text("GAMES")
                         .font(.system(size: 40, weight: .heavy, design: .rounded))
                         .foregroundStyle(
                             LinearGradient(colors: [Theme.accent, Theme.accentSecondary], startPoint: .leading, endPoint: .trailing)
                         )
-                    Text("Read each other's minds.")
+                    Text("Pick a game to play.")
                         .font(.subheadline)
                         .foregroundStyle(.white.opacity(0.6))
                 }
@@ -24,8 +24,17 @@ struct ModeSelectionView: View {
                 // SharePlay mode is temporarily disabled: it needs the Group Activities
                 // capability registered for this App ID before it can be reached.
                 VStack(spacing: 16) {
-                    NavigationLink(value: GameRoute.teamSetup(.passAndPlay)) {
-                        ModeButton(title: "Pass & Play", subtitle: "One device, take turns", systemImage: "iphone.gen3")
+                    NavigationLink(value: GameRoute.wavelengthSetup(.passAndPlay)) {
+                        ModeButton(title: "Wavelength", subtitle: "Read each other's minds · Pass & Play", systemImage: "waveform")
+                    }
+                    NavigationLink(value: GameRoute.pokerSetup) {
+                        ModeButton(title: "Poker", subtitle: "Texas Hold'em · Pass & Play", systemImage: "suit.spade.fill")
+                    }
+                    NavigationLink(value: GameRoute.acesUp) {
+                        ModeButton(title: "Aces Up", subtitle: "Solo · Clear the deck", systemImage: "square.stack.fill")
+                    }
+                    NavigationLink(value: GameRoute.pegHop) {
+                        ModeButton(title: "Peg Hop", subtitle: "Solo · Jump the pegs", systemImage: "circle.grid.3x3.fill")
                     }
                 }
                 .padding(.horizontal, 24)

@@ -33,7 +33,7 @@ struct SharePlayLobbyView: View {
                 Spacer()
 
                 if coordinator.isSessionActive {
-                    NavigationLink(value: GameRoute.teamSetup(.sharePlay)) {
+                    NavigationLink(value: GameRoute.wavelengthSetup(.sharePlay)) {
                         Text("Continue")
                     }
                     .buttonStyle(.wavelengthPrimary)
