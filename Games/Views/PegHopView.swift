@@ -21,29 +21,56 @@ struct PegHopView: View {
     private var gridSpan: Int { viewModel.gridRadius * 2 + 1 }
     private var boardSize: CGFloat { CGFloat(gridSpan) * cellSize }
 
-    private func stepZoom(by delta: CGFloat) {
+    /// Stable id for the invisible anchor `scrollTo` targets to keep zoom centered on the
+    /// pegs — see `pegCentroid`.
+    private static let pegCentroidAnchorID = "pegCentroid"
+
+    /// The Euclidean centroid (average x, average y) of every peg currently on the board,
+    /// recomputed live from `viewModel.pegs` — so it always reflects the current game state,
+    /// not just where the pegs started.
+    private var pegCentroid: (x: CGFloat, y: CGFloat) {
+        let pegs = viewModel.pegs
+        guard !pegs.isEmpty else { return (0, 0) }
+        let sum = pegs.reduce(into: (x: CGFloat(0), y: CGFloat(0))) { partial, peg in
+            partial.x += CGFloat(peg.x)
+            partial.y += CGFloat(peg.y)
+        }
+        let count = CGFloat(pegs.count)
+        return (sum.x / count, sum.y / count)
+    }
+
+    /// Changes the zoom level and re-centers the viewport on the peg centroid in the same
+    /// transaction, so zooming in/out always keeps the current action centered rather than
+    /// drifting toward whichever corner the board happens to be scrolled to.
+    private func stepZoom(by delta: CGFloat, proxy: ScrollViewProxy) {
         withAnimation {
             zoomLevel = min(maxZoom, max(minZoom, zoomLevel + delta))
+            proxy.scrollTo(Self.pegCentroidAnchorID, anchor: .center)
         }
     }
 
     var body: some View {
-        ZStack {
-            PegHopTheme.background(colorScheme).ignoresSafeArea()
-            boardScrollView
-        }
-        .navigationTitle("Peg Hop")
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbar { toolbarContent }
-        .sheet(item: markingTargetBinding) { position in
-            PegMarkSheet(viewModel: viewModel, position: position)
+        ScrollViewReader { proxy in
+            ZStack {
+                PegHopTheme.background(colorScheme).ignoresSafeArea()
+                boardScrollView
+            }
+            .navigationTitle("Peg Hop")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar { toolbarContent(proxy: proxy) }
+            .sheet(item: markingTargetBinding) { position in
+                PegMarkSheet(viewModel: viewModel, position: position)
+            }
+            .onAppear {
+                proxy.scrollTo(Self.pegCentroidAnchorID, anchor: .center)
+            }
         }
     }
 
     // MARK: - Toolbar
 
     @ToolbarContentBuilder
-    private var toolbarContent: some ToolbarContent {
+    private func toolbarContent(proxy: ScrollViewProxy) -> some ToolbarContent {
         ToolbarItemGroup(placement: .navigationBarTrailing) {
             Button {
                 showsFormulaEditor = true
@@ -55,14 +82,14 @@ struct PegHopView: View {
             }
 
             Button {
-                stepZoom(by: -zoomStep)
+                stepZoom(by: -zoomStep, proxy: proxy)
             } label: {
                 Image(systemName: "minus.magnifyingglass")
             }
             .disabled(zoomLevel <= minZoom)
 
             Button {
-                stepZoom(by: zoomStep)
+                stepZoom(by: zoomStep, proxy: proxy)
             } label: {
                 Image(systemName: "plus.magnifyingglass")
             }
@@ -131,6 +158,14 @@ struct PegHopView: View {
                     .position(center(for: peg))
                     .onTapGesture { viewModel.tap(peg) }
             }
+
+            // Invisible — exists only so `ScrollViewProxy.scrollTo` has a real, up-to-date
+            // target for keeping zoom centered on the pegs (see `stepZoom(by:proxy:)`).
+            Color.clear
+                .frame(width: 1, height: 1)
+                .position(center(x: pegCentroid.x, y: pegCentroid.y))
+                .allowsHitTesting(false)
+                .id(Self.pegCentroidAnchorID)
         }
         .frame(width: boardSize, height: boardSize)
     }
@@ -161,11 +196,15 @@ struct PegHopView: View {
         .frame(width: boardSize, height: boardSize)
     }
 
-    private func center(for position: GridPosition) -> CGPoint {
+    private func center(x: CGFloat, y: CGFloat) -> CGPoint {
         CGPoint(
-            x: CGFloat(position.x + viewModel.gridRadius) * cellSize + cellSize / 2,
-            y: CGFloat(position.y + viewModel.gridRadius) * cellSize + cellSize / 2
+            x: (x + CGFloat(viewModel.gridRadius)) * cellSize + cellSize / 2,
+            y: (y + CGFloat(viewModel.gridRadius)) * cellSize + cellSize / 2
         )
+    }
+
+    private func center(for position: GridPosition) -> CGPoint {
+        center(x: CGFloat(position.x), y: CGFloat(position.y))
     }
 
     /// Inverse of `center(for:)` — recovers the grid cell under a tap location within the

@@ -1,1 +1,1 @@
-{"current_task": "Peg Hop UI overhaul: fullscreen grid, toolbar, cell marking, formula coloring", "completed": 5, "total": 6, "status": "in_progress", "task_status": "working", "message": "xcodebuild verified clean (BUILD SUCCEEDED, no warnings in new files). Next: git commit"}
+{"current_task": "Peg Hop: centroid-centered zoom", "completed": 1, "total": 1, "status": "done", "task_status": "working", "message": "Zoom now recenters on the live peg centroid (ScrollViewReader + invisible anchor view, recomputed each zoom step). xcodebuild succeeded, committing now."}
