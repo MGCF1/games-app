@@ -8,4 +8,7 @@ enum GameRoute: Hashable {
     case pokerGame
     case acesUp
     case pegHop
+    case dice
+    case yahtzee
+    case cilo
 }

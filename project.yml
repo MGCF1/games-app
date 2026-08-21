@@ -27,6 +27,7 @@ targets:
           - UIInterfaceOrientationLandscapeLeft
           - UIInterfaceOrientationLandscapeRight
         ITSAppUsesNonExemptEncryption: false
+        NSMotionUsageDescription: "Used to tilt the dice tray as you move your phone."
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.mgcf1.games

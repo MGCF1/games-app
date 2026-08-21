@@ -26,6 +26,12 @@ struct ContentView: View {
                         AcesUpGameView(viewModel: acesUpViewModel, path: $path)
                     case .pegHop:
                         PegHopView()
+                    case .dice:
+                        DiceView()
+                    case .yahtzee:
+                        YahtzeeView()
+                    case .cilo:
+                        CiloView()
                     }
                 }
         }

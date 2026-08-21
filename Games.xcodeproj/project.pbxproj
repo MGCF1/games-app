@@ -7,12 +7,16 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0089ADC3677327D88C042434 /* CiloViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D185538B66AD20354A248581 /* CiloViewModel.swift */; };
 		01A8C310724B68F2E501521F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A7A7E57587C178A1CDFBE25D /* Assets.xcassets */; };
+		03B9B68BB4B563F8D7274879 /* YahtzeeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5B7A5187BBE9D67526D36EB /* YahtzeeView.swift */; };
 		0D9207B483F38A913BF82F9D /* PokerActionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18221A0A6E3574C5E9048EB9 /* PokerActionView.swift */; };
 		122C7620DA13946E510A570C /* SpectrumCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C19D44123798E6090F93AA1F /* SpectrumCardView.swift */; };
+		1B79886F01443C287F31F66E /* DiceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F8E9F0A6F672C1668F1BBA1 /* DiceView.swift */; };
 		1F20A3297EBB48F14FD8910B /* AcesUpGameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4194C77D6BD3E112F2338FE /* AcesUpGameView.swift */; };
 		20F31F6A441FDE6ED39BB580 /* GameRoute.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8375C2ADBAC17A60D8A6A58A /* GameRoute.swift */; };
 		21613959C29326BFDB435522 /* PsychicView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 959F7B1529D0A0A7CB43057A /* PsychicView.swift */; };
+		24D6FD6D1132191834DB04EA /* YahtzeeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6B5AB89FDAE8D7086CAD5BE /* YahtzeeViewModel.swift */; };
 		29E01C85FC04DE6FC4C2E4CB /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D9D3A0DC839FB4DAC50EA9F /* ContentView.swift */; };
 		2A74DBFD6C669FC8D00CF772 /* Deck.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93ED5A5D2A7109521876BE5C /* Deck.swift */; };
 		2D898272663C0B1A81FBAED2 /* Card.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5AF18B351598FFC6920B5F8 /* Card.swift */; };
@@ -26,6 +30,7 @@
 		5B12F3F1FB5ABB5E0BF5CBE6 /* PokerModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 087C7D6093C3D58CF1A55F01 /* PokerModels.swift */; };
 		6B46866E3C6B7F98359E2F48 /* AcesUpViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26350525CA4A0827B33F3DCC /* AcesUpViewModel.swift */; };
 		733247DB74D394E3713A3071 /* BonusGuessView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E1753E164ABBDB371D56AC0 /* BonusGuessView.swift */; };
+		7B77E64F9E6FC1BEF36F377C /* CiloView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F474AC951C9602010D3E44C0 /* CiloView.swift */; };
 		80A46EA2C85F95EE8AEDB34A /* GuessingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18D1C5EC17D392BF6FD76D65 /* GuessingView.swift */; };
 		88D6437FD81F1CD2B3C3D6BC /* PokerHandEvaluator.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA09CE5C597D1458DDFEC92C /* PokerHandEvaluator.swift */; };
 		8BCA58025762D98332555A63 /* PegHopModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37651865A90B8EE4BDBA7C95 /* PegHopModels.swift */; };
@@ -34,12 +39,15 @@
 		93FE5390BF76BDD9F3646155 /* GamesApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AED8FA4DDF54EDEEA5BF46C4 /* GamesApp.swift */; };
 		95210BA80E2E2BC9FE4C6BE0 /* TeamSetupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B86B27CCE4F91D4E338FD8F /* TeamSetupView.swift */; };
 		974CBEEBC41F202D55EE6B72 /* PegHopViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DE78196A88978F1D1F581B1 /* PegHopViewModel.swift */; };
+		9F823671FF27C6556EDA0E15 /* DiceViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5BB1576D024A2F1A643BCD07 /* DiceViewModel.swift */; };
+		9FB9FE79999018EBEF338830 /* YahtzeeModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52AB93516ED1B2F81E1978DE /* YahtzeeModels.swift */; };
 		A1101795FB9FF7B82B18107E /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E8E5ED1292161339458047C /* Theme.swift */; };
 		A3644CF58D110CD02CBC8753 /* ScoringZone.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DE194A6912CC39310230313 /* ScoringZone.swift */; };
 		A5D07A8ADDAA275A7F69969A /* SpectrumCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B5E53C1325EB7D83A0E89F8 /* SpectrumCard.swift */; };
 		A6FFCC2039D66009733C6D10 /* ScoreboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31819394FCB28A8DCBFB4CFF /* ScoreboardView.swift */; };
 		A84E3F09822EB7711A9535D5 /* AwaitingPsychicClaimView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 347BF390DC84B1AA1ACBD69D /* AwaitingPsychicClaimView.swift */; };
 		A9D7A4BAC08856BD3E2624BC /* PegHopTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD7B720377A4164D857F8CCC /* PegHopTheme.swift */; };
+		B23DB1F840B3EA82BF26504C /* DiceSceneView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5F4BDB42AA9DE3AF9F7786F /* DiceSceneView.swift */; };
 		B5683567ADA9919935F0459C /* GameModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6022400B3959ADE0D7E80EA /* GameModels.swift */; };
 		B70BFFA48B9376494CE5A16B /* PokerPlayerSetupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D2278D9BCA5E4333B7F49F8 /* PokerPlayerSetupView.swift */; };
 		BE9110F69D1DE4C9E24E8454 /* WavelengthGroupActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6DB2EEE961D52F4FC403AD5 /* WavelengthGroupActivity.swift */; };
@@ -48,8 +56,10 @@
 		D1C122EC63B539036C07DB18 /* PokerGameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E99742C89714F91B88B8106A /* PokerGameView.swift */; };
 		D3E7217669243B30B123CF7A /* CardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB4AB38B951D0108809276E6 /* CardView.swift */; };
 		D7A9532A6B1D73DECB5B2723 /* PokerViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19C62F638039ECAAC2803CF7 /* PokerViewModel.swift */; };
+		DC28F469F936114EE47BC70E /* DiceModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52D329CC8EC1449F2B881698 /* DiceModels.swift */; };
 		E424ED9C3251405FBC0B8C75 /* PokerShowdownView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A87C02C260FE0C67B6F8E698 /* PokerShowdownView.swift */; };
 		EA24587837654A43A6832D1E /* GameViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DED8B77322FBAA33EDDE477B /* GameViewModel.swift */; };
+		EA5470988F116AE9807D559A /* GamePalette.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2EA439838F71C600F675294F /* GamePalette.swift */; };
 		EEB82C75339CB935AB55D06B /* SpectrumDialView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BCA24937B9F25AD4463F04F /* SpectrumDialView.swift */; };
 		F47985403988748AB3B4006A /* PokerTableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78FC7710106D4729BE391B39 /* PokerTableView.swift */; };
 		FADF2FAF043717ADF4A024C6 /* GameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36528C6A0EC28D2CF52360D5 /* GameView.swift */; };
@@ -64,6 +74,7 @@
 		1DE78196A88978F1D1F581B1 /* PegHopViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PegHopViewModel.swift; sourceTree = "<group>"; };
 		26350525CA4A0827B33F3DCC /* AcesUpViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AcesUpViewModel.swift; sourceTree = "<group>"; };
 		2D49508723F056F4AD39DE56 /* ModeSelectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModeSelectionView.swift; sourceTree = "<group>"; };
+		2EA439838F71C600F675294F /* GamePalette.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GamePalette.swift; sourceTree = "<group>"; };
 		2FB9CCCD7490C2024B6A5330 /* RevealView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RevealView.swift; sourceTree = "<group>"; };
 		31819394FCB28A8DCBFB4CFF /* ScoreboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScoreboardView.swift; sourceTree = "<group>"; };
 		347BF390DC84B1AA1ACBD69D /* AwaitingPsychicClaimView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AwaitingPsychicClaimView.swift; sourceTree = "<group>"; };
@@ -71,7 +82,10 @@
 		37651865A90B8EE4BDBA7C95 /* PegHopModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PegHopModels.swift; sourceTree = "<group>"; };
 		3B4FCA035DBF523D54475D7A /* SharePlayLobbyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharePlayLobbyView.swift; sourceTree = "<group>"; };
 		4BCA24937B9F25AD4463F04F /* SpectrumDialView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpectrumDialView.swift; sourceTree = "<group>"; };
+		52AB93516ED1B2F81E1978DE /* YahtzeeModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YahtzeeModels.swift; sourceTree = "<group>"; };
+		52D329CC8EC1449F2B881698 /* DiceModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiceModels.swift; sourceTree = "<group>"; };
 		5B5E53C1325EB7D83A0E89F8 /* SpectrumCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpectrumCard.swift; sourceTree = "<group>"; };
+		5BB1576D024A2F1A643BCD07 /* DiceViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiceViewModel.swift; sourceTree = "<group>"; };
 		5D2278D9BCA5E4333B7F49F8 /* PokerPlayerSetupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PokerPlayerSetupView.swift; sourceTree = "<group>"; };
 		6E1753E164ABBDB371D56AC0 /* BonusGuessView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BonusGuessView.swift; sourceTree = "<group>"; };
 		78FC7710106D4729BE391B39 /* PokerTableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PokerTableView.swift; sourceTree = "<group>"; };
@@ -86,7 +100,9 @@
 		93ED5A5D2A7109521876BE5C /* Deck.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Deck.swift; sourceTree = "<group>"; };
 		959F7B1529D0A0A7CB43057A /* PsychicView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PsychicView.swift; sourceTree = "<group>"; };
 		9D9D3A0DC839FB4DAC50EA9F /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		9F8E9F0A6F672C1668F1BBA1 /* DiceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiceView.swift; sourceTree = "<group>"; };
 		A5AF18B351598FFC6920B5F8 /* Card.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Card.swift; sourceTree = "<group>"; };
+		A6B5AB89FDAE8D7086CAD5BE /* YahtzeeViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YahtzeeViewModel.swift; sourceTree = "<group>"; };
 		A7A7E57587C178A1CDFBE25D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		A87C02C260FE0C67B6F8E698 /* PokerShowdownView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PokerShowdownView.swift; sourceTree = "<group>"; };
 		AED8FA4DDF54EDEEA5BF46C4 /* GamesApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GamesApp.swift; sourceTree = "<group>"; };
@@ -95,14 +111,18 @@
 		BAE571C63739A6CF818141C3 /* PassDeviceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PassDeviceView.swift; sourceTree = "<group>"; };
 		C19D44123798E6090F93AA1F /* SpectrumCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpectrumCardView.swift; sourceTree = "<group>"; };
 		C2A5917B2FA715428202D7B0 /* PegHopView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PegHopView.swift; sourceTree = "<group>"; };
+		D185538B66AD20354A248581 /* CiloViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CiloViewModel.swift; sourceTree = "<group>"; };
+		D5B7A5187BBE9D67526D36EB /* YahtzeeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YahtzeeView.swift; sourceTree = "<group>"; };
 		D6DB2EEE961D52F4FC403AD5 /* WavelengthGroupActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WavelengthGroupActivity.swift; sourceTree = "<group>"; };
 		D862B3B90F826E882A411A14 /* Games.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Games.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		D87069A0D96D70320598AECA /* GameMessage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameMessage.swift; sourceTree = "<group>"; };
 		DB4AB38B951D0108809276E6 /* CardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardView.swift; sourceTree = "<group>"; };
 		DD7B720377A4164D857F8CCC /* PegHopTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PegHopTheme.swift; sourceTree = "<group>"; };
 		DED8B77322FBAA33EDDE477B /* GameViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameViewModel.swift; sourceTree = "<group>"; };
+		E5F4BDB42AA9DE3AF9F7786F /* DiceSceneView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiceSceneView.swift; sourceTree = "<group>"; };
 		E99742C89714F91B88B8106A /* PokerGameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PokerGameView.swift; sourceTree = "<group>"; };
 		EEBC3D5C87E976D99ADF0373 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		F474AC951C9602010D3E44C0 /* CiloView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CiloView.swift; sourceTree = "<group>"; };
 		FA09CE5C597D1458DDFEC92C /* PokerHandEvaluator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PokerHandEvaluator.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -115,13 +135,27 @@
 			);
 			sourceTree = "<group>";
 		};
+		7654BE59B683B39798515E0D /* Dice */ = {
+			isa = PBXGroup;
+			children = (
+				F474AC951C9602010D3E44C0 /* CiloView.swift */,
+				E5F4BDB42AA9DE3AF9F7786F /* DiceSceneView.swift */,
+				9F8E9F0A6F672C1668F1BBA1 /* DiceView.swift */,
+				D5B7A5187BBE9D67526D36EB /* YahtzeeView.swift */,
+			);
+			path = Dice;
+			sourceTree = "<group>";
+		};
 		7AFA124A3F977DB543ECC294 /* ViewModels */ = {
 			isa = PBXGroup;
 			children = (
 				26350525CA4A0827B33F3DCC /* AcesUpViewModel.swift */,
+				D185538B66AD20354A248581 /* CiloViewModel.swift */,
+				5BB1576D024A2F1A643BCD07 /* DiceViewModel.swift */,
 				DED8B77322FBAA33EDDE477B /* GameViewModel.swift */,
 				1DE78196A88978F1D1F581B1 /* PegHopViewModel.swift */,
 				19C62F638039ECAAC2803CF7 /* PokerViewModel.swift */,
+				A6B5AB89FDAE8D7086CAD5BE /* YahtzeeViewModel.swift */,
 			);
 			path = ViewModels;
 			sourceTree = "<group>";
@@ -129,6 +163,7 @@
 		7ED403427DD00A26C1019CB2 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
+				2EA439838F71C600F675294F /* GamePalette.swift */,
 				DD7B720377A4164D857F8CCC /* PegHopTheme.swift */,
 				8E8E5ED1292161339458047C /* Theme.swift */,
 			);
@@ -183,6 +218,7 @@
 				4BCA24937B9F25AD4463F04F /* SpectrumDialView.swift */,
 				0B86B27CCE4F91D4E338FD8F /* TeamSetupView.swift */,
 				D19E35BEEC39FE7FC2A7FB91 /* AcesUp */,
+				7654BE59B683B39798515E0D /* Dice */,
 				C2116A2E2B1B32F98635E272 /* Poker */,
 			);
 			path = Views;
@@ -191,11 +227,13 @@
 		A423D6B28DC0067AED1C59A5 /* Models */ = {
 			isa = PBXGroup;
 			children = (
+				52D329CC8EC1449F2B881698 /* DiceModels.swift */,
 				B6022400B3959ADE0D7E80EA /* GameModels.swift */,
 				37651865A90B8EE4BDBA7C95 /* PegHopModels.swift */,
 				7DE194A6912CC39310230313 /* ScoringZone.swift */,
 				5B5E53C1325EB7D83A0E89F8 /* SpectrumCard.swift */,
 				90C1214FFC284A3E7BCACE39 /* Team.swift */,
+				52AB93516ED1B2F81E1978DE /* YahtzeeModels.swift */,
 				8E207816D6A19CD636BBEBCE /* Poker */,
 			);
 			path = Models;
@@ -318,11 +356,18 @@
 				733247DB74D394E3713A3071 /* BonusGuessView.swift in Sources */,
 				2D898272663C0B1A81FBAED2 /* Card.swift in Sources */,
 				D3E7217669243B30B123CF7A /* CardView.swift in Sources */,
+				7B77E64F9E6FC1BEF36F377C /* CiloView.swift in Sources */,
+				0089ADC3677327D88C042434 /* CiloViewModel.swift in Sources */,
 				29E01C85FC04DE6FC4C2E4CB /* ContentView.swift in Sources */,
 				2A74DBFD6C669FC8D00CF772 /* Deck.swift in Sources */,
+				DC28F469F936114EE47BC70E /* DiceModels.swift in Sources */,
+				B23DB1F840B3EA82BF26504C /* DiceSceneView.swift in Sources */,
+				1B79886F01443C287F31F66E /* DiceView.swift in Sources */,
+				9F823671FF27C6556EDA0E15 /* DiceViewModel.swift in Sources */,
 				59756BC147F3BA541FA500C2 /* GameMessage.swift in Sources */,
 				B5683567ADA9919935F0459C /* GameModels.swift in Sources */,
 				8C38E932ED03A75373C04477 /* GameOverView.swift in Sources */,
+				EA5470988F116AE9807D559A /* GamePalette.swift in Sources */,
 				20F31F6A441FDE6ED39BB580 /* GameRoute.swift in Sources */,
 				FADF2FAF043717ADF4A024C6 /* GameView.swift in Sources */,
 				EA24587837654A43A6832D1E /* GameViewModel.swift in Sources */,
@@ -357,6 +402,9 @@
 				95210BA80E2E2BC9FE4C6BE0 /* TeamSetupView.swift in Sources */,
 				A1101795FB9FF7B82B18107E /* Theme.swift in Sources */,
 				BE9110F69D1DE4C9E24E8454 /* WavelengthGroupActivity.swift in Sources */,
+				9FB9FE79999018EBEF338830 /* YahtzeeModels.swift in Sources */,
+				03B9B68BB4B563F8D7274879 /* YahtzeeView.swift in Sources */,
+				24D6FD6D1132191834DB04EA /* YahtzeeViewModel.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
