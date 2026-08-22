@@ -92,19 +92,22 @@ enum DiceGeometry {
         // from 1.0 now that gravity (see `gravityMagnitude`) is doing the real work of keeping
         // throws grounded — a little lighter gives the boosted flick/roll impulses (see
         // `flickBaseStrength` etc.) some extra pop without them feeling like they're dragging.
-        body.mass = 0.85
-        body.restitution = 0.45
+        body.mass = 0.8
+        
+        body.restitution = 0.35
+        
         // Sliding friction against the felt — raised from 0.6 so dice grip the table harder and
         // bleed off horizontal speed faster instead of skating across it. Paired with the floor's
         // own friction (see `buildTable`'s `floorBody.friction`), since SceneKit combines both
         // surfaces' values into the actual contact friction.
         body.friction = 0.85
-        body.rollingFriction = 0.3
-        body.damping = 0.3
+        body.rollingFriction = 0.05
+        body.damping = 0.1
+        
         // Raised from 0.5 so a die's spin visibly winds down faster once it's tumbling/rolling —
         // this is the direct "how fast does rotation decay" lever, independent of `rollingFriction`
         // (which only acts while a face is in contact with the felt).
-        body.angularDamping = 0.75
+        body.angularDamping = 0.4
         // Report contacts with anything (other dice, walls, floor) so DiceSceneView's contact
         // delegate can trigger haptics on real hits — contactTestBitMask is what makes the
         // physics world actually generate those delegate callbacks at all.

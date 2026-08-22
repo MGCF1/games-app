@@ -35,8 +35,6 @@ struct ContentView: View {
                     }
                 }
         }
-        .tint(Theme.accent)
-        .preferredColorScheme(.dark)
         // SharePlay disabled for now: not observing sessions until the Group
         // Activities capability is registered for this App ID (see ModeSelectionView).
     }

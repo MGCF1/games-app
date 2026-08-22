@@ -4,17 +4,25 @@ struct DiceView: View {
     @StateObject private var viewModel = DiceViewModel()
 
     var body: some View {
-        DiceSceneView(
-            diceCount: viewModel.diceCount,
-            results: viewModel.results,
-            rollTrigger: viewModel.rollTrigger,
-            onSettled: { values in
-                viewModel.applySettledResults(values)
-            },
-            onRollStarted: {
-                viewModel.startRolling()
-            }
-        )
+            
+        GeometryReader { geometry in
+            DiceSceneView(
+                containerSize: geometry.size,
+                diceCount: viewModel.diceCount,
+                results: viewModel.results,
+                rollTrigger: viewModel.rollTrigger,
+                onSettled: { values in
+                    viewModel.applySettledResults(values)
+                },
+                onRollStarted: {
+                    viewModel.startRolling()
+                }
+            )
+            .frame(
+                width: geometry.size.width,
+                height: geometry.size.height
+            )
+        }
         .ignoresSafeArea()
         .navigationTitle("Dice")
         .navigationBarTitleDisplayMode(.inline)

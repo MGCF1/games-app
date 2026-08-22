@@ -4,13 +4,17 @@ struct CiloView: View {
     @StateObject private var viewModel = CiloViewModel()
 
     var body: some View {
-        DiceSceneView(
-            diceCount: CiloViewModel.diceCount,
-            results: viewModel.dice,
-            rollTrigger: viewModel.rollTrigger,
-            onSettled: { values in viewModel.applySettledResults(values) },
-            onRollStarted: { viewModel.startRolling() }
-        )
+        GeometryReader { geometry in
+            DiceSceneView(
+                containerSize: geometry.size,
+                diceCount: CiloViewModel.diceCount,
+                results: viewModel.dice,
+                rollTrigger: viewModel.rollTrigger,
+                onSettled: { values in viewModel.applySettledResults(values) },
+                onRollStarted: { viewModel.startRolling() }
+            )
+            .frame(width: geometry.size.width, height: geometry.size.height)
+        }
         .ignoresSafeArea()
         .navigationTitle("Cilo")
         .navigationBarTitleDisplayMode(.inline)
